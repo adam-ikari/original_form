@@ -1,52 +1,84 @@
-/* 纸墨底色 + 赤陶单色点缀：克制、少装饰，服务于长时间阅读 */
+/* 清新极简：留白、细线、植物绿单色点缀。不用阴影、渐变与重装饰 */
 :root {
-  --vp-font-family-base: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --vp-font-family-base: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", Inter, system-ui, sans-serif;
   --vp-font-family-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
-  --vp-c-bg: #faf7f2;
-  --vp-c-bg-alt: #f3ede4;
-  --vp-c-bg-elv: #fffdf9;
-  --vp-c-bg-soft: #f3ede4;
-  --vp-c-brand-1: #a64b2a;
-  --vp-c-brand-2: #8c3d21;
-  --vp-c-brand-3: #a64b2a;
-  --vp-c-brand-soft: rgba(166, 75, 42, 0.14);
-  --vp-c-divider: #e0d6c8;
-  --vp-c-gutter: #ece4d8;
-  --vp-c-text-1: #2a2622;
-  --vp-c-text-2: #5b534a;
-  --vp-c-text-3: #857b70;
-  --vp-border-radius: 6px;
+
+  --vp-c-bg: #fcfdfb;
+  --vp-c-bg-alt: #f3f8f2;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-soft: #f1f6f0;
+
+  --vp-c-brand-1: #2f7a57;
+  --vp-c-brand-2: #256247;
+  --vp-c-brand-3: #2f7a57;
+  --vp-c-brand-soft: rgba(47, 122, 87, 0.1);
+
+  --vp-c-divider: #e3ebe3;
+  --vp-c-gutter: #f0f5ef;
+  --vp-c-text-1: #22302a;
+  --vp-c-text-2: #52645a;
+  --vp-c-text-3: #83958a;
+  --vp-border-radius: 10px;
 }
 
 .dark {
-  --vp-c-bg: #1c1916;
-  --vp-c-bg-alt: #24201c;
-  --vp-c-bg-elv: #24201c;
-  --vp-c-bg-soft: #2a2521;
-  --vp-c-brand-1: #d9895f;
-  --vp-c-brand-2: #e6a17c;
-  --vp-c-brand-3: #d9895f;
-  --vp-c-brand-soft: rgba(217, 137, 95, 0.16);
-  --vp-c-divider: #3a332c;
-  --vp-c-gutter: #24201c;
-  --vp-c-text-1: #ece5da;
-  --vp-c-text-2: #b8ae9f;
-  --vp-c-text-3: #8c8275;
+  --vp-c-bg: #0f1512;
+  --vp-c-bg-alt: #141c18;
+  --vp-c-bg-elv: #18211c;
+  --vp-c-bg-soft: #1b2620;
+
+  --vp-c-brand-1: #7cc9a4;
+  --vp-c-brand-2: #9ad8ba;
+  --vp-c-brand-3: #7cc9a4;
+  --vp-c-brand-soft: rgba(124, 201, 164, 0.12);
+
+  --vp-c-divider: #243129;
+  --vp-c-gutter: #141c18;
+  --vp-c-text-1: #e6efe9;
+  --vp-c-text-2: #a9bbb0;
+  --vp-c-text-3: #7b9083;
+}
+
+/* 字体：无衬线、标题字重轻、字距略松 */
+.VPHome {
+  --vp-home-hero-name-color: var(--vp-c-brand-1);
 }
 
 .vp-doc h1,
 .vp-doc h2,
+.vp-doc h3,
 .VPHero .name,
 .VPHero .text {
-  font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
-  letter-spacing: 0.01em;
+  font-family: var(--vp-font-family-base);
+  letter-spacing: 0.02em;
 }
 
-.VPHero .name {
-  font-weight: 700;
+.vp-doc h1 {
+  font-weight: 500;
 }
 
-/* 首页：去掉 VitePress 默认渐变大字，用实色 */
+.vp-doc h2 {
+  font-weight: 500;
+  border-top: none;
+  padding-top: 28px;
+}
+
+.vp-doc a {
+  text-underline-offset: 3px;
+}
+
+/* 首页 hero：大留白、细字重 */
+.VPHome .VPHero {
+  padding: 96px 24px 24px;
+}
+
+.VPHome .VPHero .name {
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: 0.18em;
+  color: var(--vp-c-brand-1);
+}
+
 .VPHome .VPHero .name .clip {
   background: none;
   -webkit-background-clip: initial;
@@ -54,46 +86,334 @@
   color: var(--vp-c-brand-1);
 }
 
-/* 判准卡片（首页自定义块） */
+.VPHome .VPHero .main {
+  max-width: 820px;
+}
+
+.VPHome .VPHero .text {
+  font-weight: 300;
+  font-size: clamp(30px, 3.6vw, 42px);
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+  color: var(--vp-c-text-1);
+}
+
+.VPHome .VPHero .tagline {
+  font-weight: 400;
+  color: var(--vp-c-text-2);
+  line-height: 1.9;
+  margin-top: 20px;
+}
+
+.VPHome .VPHero .actions {
+  padding-top: 12px;
+}
+
+.VPButton.brand {
+  background: var(--vp-c-brand-1);
+  border: 1px solid var(--vp-c-brand-1);
+  border-radius: 100px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.VPButton.brand:hover {
+  background: var(--vp-c-brand-2);
+  border-color: var(--vp-c-brand-2);
+}
+
+.VPButton.alt {
+  background: transparent;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 100px;
+  color: var(--vp-c-text-1);
+  font-weight: 400;
+}
+
+.VPButton.alt:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+}
+
+/* 首页特性卡：白底细线，无阴影 */
+.VPHome .VPFeatures {
+  padding: 24px 24px 0;
+}
+
+.VPHome .VPFeature {
+  background: var(--vp-c-bg-elv);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--vp-border-radius);
+  box-shadow: none;
+  padding: 24px;
+  transition: border-color 0.2s ease;
+}
+
+.VPHome .VPFeature:hover {
+  border-color: var(--vp-c-brand-1);
+  box-shadow: none;
+}
+
+.VPHome .VPFeature .title {
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--vp-c-text-1);
+}
+
+.VPHome .VPFeature .details {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--vp-c-text-2);
+}
+
+/* 判准卡片 */
 .home-criterion {
   max-width: 760px;
-  margin: 0 auto 48px;
-  padding: 24px 28px;
+  margin: 40px auto 48px;
+  padding: 28px 32px;
   border: 1px solid var(--vp-c-divider);
-  border-left: 3px solid var(--vp-c-brand-1);
+  border-left: 2px solid var(--vp-c-brand-1);
   border-radius: var(--vp-border-radius);
   background: var(--vp-c-bg-elv);
-  line-height: 1.8;
+  line-height: 2;
+  font-size: 15px;
+  color: var(--vp-c-text-2);
 }
 
 .home-criterion p {
-  margin: 0;
+  margin: 0 0 6px;
+}
+
+.home-criterion p:last-child {
+  margin-bottom: 0;
 }
 
 .home-criterion strong {
   color: var(--vp-c-brand-1);
-  font-weight: 600;
+  font-weight: 500;
 }
 
-/* 菜谱里的原料/步骤表格更紧凑 */
+/* 内容区表格：细线、浅底表头 */
 .vp-doc table {
   display: table;
   width: 100%;
+  border-collapse: collapse;
 }
 
-.vp-doc td,
+.vp-doc tr {
+  background: transparent;
+}
+
 .vp-doc th {
+  background: var(--vp-c-bg-soft);
+  font-weight: 500;
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc th,
+.vp-doc td {
+  border-color: var(--vp-c-divider);
+  padding: 10px 14px;
   vertical-align: top;
 }
 
-/* 判定标签 */
+/* 引用/要点块：浅绿底、细左边 */
 .vp-doc blockquote {
-  border-left-color: var(--vp-c-brand-1);
+  border-left: 2px solid var(--vp-c-brand-1);
   background: var(--vp-c-bg-soft);
-  border-radius: 0 var(--vp-border-radius) var(--vp-border-radius) 0;
-  padding: 10px 16px;
+  border-radius: 0 8px 8px 0;
+  padding: 12px 18px;
+  margin: 20px 0;
 }
 
 .vp-doc blockquote p {
   color: var(--vp-c-text-1);
+  line-height: 1.8;
+}
+
+/* 导航和侧栏：清透、细线 */
+.VPNavBar {
+  background: color-mix(in srgb, var(--vp-c-bg) 88%, transparent);
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.VPNavBar .title {
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--vp-c-text-1);
+}
+
+.VPNavBarMenuLink {
+  font-weight: 400;
+  color: var(--vp-c-text-2);
+}
+
+.VPNavBarMenuLink.active,
+.VPNavBarMenuLink:hover {
+  color: var(--vp-c-brand-1);
+}
+
+.VPSidebar {
+  background: var(--vp-c-bg);
+  border-right: 1px solid var(--vp-c-divider);
+}
+
+.VPSidebarItem .text {
+  font-size: 14px;
+}
+
+.VPSidebarItem.is-active > .item > .link > .text,
+.VPSidebarItem .link.active .text {
+  color: var(--vp-c-brand-1);
+  font-weight: 500;
+}
+
+/* 正文最大宽度略收，留白更多 */
+.vp-doc {
+  line-height: 1.85;
+}
+
+.vp-doc p,
+.vp-doc li {
+  color: var(--vp-c-text-2);
+}
+
+.vp-doc strong {
+  color: var(--vp-c-text-1);
+  font-weight: 500;
+}
+
+/* 搜索框：胶囊、细线 */
+.DocSearch-Button,
+.VPNavBarSearch button {
+  border-radius: 100px;
+  border: 1px solid var(--vp-c-divider);
+  background: transparent;
+}
+
+/* 页脚 */
+.VPFooter {
+  border-top: 1px solid var(--vp-c-divider);
+  color: var(--vp-c-text-3);
+}
+
+.VPFooter .message {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+/* 单道菜文章 */
+.dish-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--vp-c-text-3);
+}
+
+.dish-meta a {
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+}
+
+.dish-summary {
+  font-size: 16px;
+  color: var(--vp-c-text-2);
+  line-height: 1.8;
+}
+
+.dish-nutri-serving {
+  font-size: 13px;
+  color: var(--vp-c-text-3);
+  margin-bottom: 12px;
+}
+
+.nutri-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 10px;
+  margin: 12px 0 16px;
+}
+
+.nutri-card {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--vp-border-radius);
+  padding: 14px 12px;
+  background: var(--vp-c-bg-elv);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nutri-value {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--vp-c-brand-1);
+  letter-spacing: 0.01em;
+}
+
+.nutri-label {
+  font-size: 12px;
+  color: var(--vp-c-text-3);
+}
+
+.dish-nutri-note {
+  font-size: 13px;
+  color: var(--vp-c-text-3);
+  line-height: 1.7;
+}
+
+/* 菜系页的菜品列表 */
+.dish-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.dish-card {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--vp-border-radius);
+  padding: 16px 18px;
+  background: var(--vp-c-bg-elv);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.dish-card:hover {
+  border-color: var(--vp-c-brand-1);
+}
+
+.dish-card-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--vp-c-text-1);
+}
+
+.dish-card-summary {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--vp-c-text-2);
+}
+
+.dish-card-meta {
+  font-size: 12px;
+  color: var(--vp-c-text-3);
+  letter-spacing: 0.02em;
+}
+
+.dish-empty {
+  font-size: 14px;
+  color: var(--vp-c-text-3);
+  padding: 16px 0;
+}
+
+::selection {
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
 }
