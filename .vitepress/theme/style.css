@@ -1,0 +1,99 @@
+/* 纸墨底色 + 赤陶单色点缀：克制、少装饰，服务于长时间阅读 */
+:root {
+  --vp-font-family-base: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --vp-font-family-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --vp-c-bg: #faf7f2;
+  --vp-c-bg-alt: #f3ede4;
+  --vp-c-bg-elv: #fffdf9;
+  --vp-c-bg-soft: #f3ede4;
+  --vp-c-brand-1: #a64b2a;
+  --vp-c-brand-2: #8c3d21;
+  --vp-c-brand-3: #a64b2a;
+  --vp-c-brand-soft: rgba(166, 75, 42, 0.14);
+  --vp-c-divider: #e0d6c8;
+  --vp-c-gutter: #ece4d8;
+  --vp-c-text-1: #2a2622;
+  --vp-c-text-2: #5b534a;
+  --vp-c-text-3: #857b70;
+  --vp-border-radius: 6px;
+}
+
+.dark {
+  --vp-c-bg: #1c1916;
+  --vp-c-bg-alt: #24201c;
+  --vp-c-bg-elv: #24201c;
+  --vp-c-bg-soft: #2a2521;
+  --vp-c-brand-1: #d9895f;
+  --vp-c-brand-2: #e6a17c;
+  --vp-c-brand-3: #d9895f;
+  --vp-c-brand-soft: rgba(217, 137, 95, 0.16);
+  --vp-c-divider: #3a332c;
+  --vp-c-gutter: #24201c;
+  --vp-c-text-1: #ece5da;
+  --vp-c-text-2: #b8ae9f;
+  --vp-c-text-3: #8c8275;
+}
+
+.vp-doc h1,
+.vp-doc h2,
+.VPHero .name,
+.VPHero .text {
+  font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  letter-spacing: 0.01em;
+}
+
+.VPHero .name {
+  font-weight: 700;
+}
+
+/* 首页：去掉 VitePress 默认渐变大字，用实色 */
+.VPHome .VPHero .name .clip {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  color: var(--vp-c-brand-1);
+}
+
+/* 判准卡片（首页自定义块） */
+.home-criterion {
+  max-width: 760px;
+  margin: 0 auto 48px;
+  padding: 24px 28px;
+  border: 1px solid var(--vp-c-divider);
+  border-left: 3px solid var(--vp-c-brand-1);
+  border-radius: var(--vp-border-radius);
+  background: var(--vp-c-bg-elv);
+  line-height: 1.8;
+}
+
+.home-criterion p {
+  margin: 0;
+}
+
+.home-criterion strong {
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+
+/* 菜谱里的原料/步骤表格更紧凑 */
+.vp-doc table {
+  display: table;
+  width: 100%;
+}
+
+.vp-doc td,
+.vp-doc th {
+  vertical-align: top;
+}
+
+/* 判定标签 */
+.vp-doc blockquote {
+  border-left-color: var(--vp-c-brand-1);
+  background: var(--vp-c-bg-soft);
+  border-radius: 0 var(--vp-border-radius) var(--vp-border-radius) 0;
+  padding: 10px 16px;
+}
+
+.vp-doc blockquote p {
+  color: var(--vp-c-text-1);
+}
