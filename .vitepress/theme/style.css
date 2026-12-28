@@ -19,6 +19,7 @@
   --vp-c-text-2: #52645a;
   --vp-c-text-3: #83958a;
   --vp-border-radius: 10px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .dark {
@@ -109,31 +110,46 @@
   padding-top: 12px;
 }
 
+.VPButton.brand,
+.VPButton.alt {
+  border-radius: 100px;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out);
+}
+
+.VPButton.brand:active,
+.VPButton.alt:active {
+  transform: scale(0.97);
+}
+
 .VPButton.brand {
   background: var(--vp-c-brand-1);
   border: 1px solid var(--vp-c-brand-1);
-  border-radius: 100px;
   font-weight: 500;
   letter-spacing: 0.04em;
-}
-
-.VPButton.brand:hover {
-  background: var(--vp-c-brand-2);
-  border-color: var(--vp-c-brand-2);
 }
 
 .VPButton.alt {
   background: transparent;
   border: 1px solid var(--vp-c-divider);
-  border-radius: 100px;
   color: var(--vp-c-text-1);
   font-weight: 400;
 }
 
-.VPButton.alt:hover {
-  border-color: var(--vp-c-brand-1);
-  color: var(--vp-c-brand-1);
-  background: var(--vp-c-brand-soft);
+@media (hover: hover) and (pointer: fine) {
+  .VPButton.brand:hover {
+    background: var(--vp-c-brand-2);
+    border-color: var(--vp-c-brand-2);
+  }
+
+  .VPButton.alt:hover {
+    border-color: var(--vp-c-brand-1);
+    color: var(--vp-c-brand-1);
+    background: var(--vp-c-brand-soft);
+  }
 }
 
 /* 首页特性卡：白底细线，无阴影 */
@@ -147,12 +163,14 @@
   border-radius: var(--vp-border-radius);
   box-shadow: none;
   padding: 24px;
-  transition: border-color 0.2s ease;
+  transition: border-color 180ms var(--ease-out);
 }
 
-.VPHome .VPFeature:hover {
-  border-color: var(--vp-c-brand-1);
-  box-shadow: none;
+@media (hover: hover) and (pointer: fine) {
+  .VPHome .VPFeature:hover {
+    border-color: var(--vp-c-brand-1);
+    box-shadow: none;
+  }
 }
 
 .VPHome .VPFeature .title {
@@ -382,11 +400,20 @@
   flex-direction: column;
   gap: 6px;
   text-decoration: none;
-  transition: border-color 0.2s ease;
+  transition:
+    border-color 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
 }
 
-.dish-card:hover {
-  border-color: var(--vp-c-brand-1);
+.dish-card:active {
+  transform: scale(0.99);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dish-card:hover {
+    border-color: var(--vp-c-brand-1);
+    transform: translateY(-2px);
+  }
 }
 
 .dish-card-title {
@@ -416,4 +443,30 @@
 ::selection {
   background: var(--vp-c-brand-soft);
   color: var(--vp-c-brand-1);
+}
+
+/* 键盘焦点：清晰但不抢眼 */
+:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .VPButton.brand,
+  .VPButton.alt,
+  .VPHome .VPFeature,
+  .dish-card {
+    transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+  }
+
+  .VPButton.brand:active,
+  .VPButton.alt:active,
+  .dish-card:active {
+    transform: none;
+  }
+
+  .dish-card:hover {
+    transform: none;
+  }
 }
